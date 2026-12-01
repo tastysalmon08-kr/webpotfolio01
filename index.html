@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이현우 // 크리에이티브 테크놀로지스트 & 비주얼 디자이너</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f4ff',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            violet: '#a855f7',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            amber: '#f59e0b',
+                            dark: '#0a0a0f',
+                            card: '#12121a',
+                            border: '#232334'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'JetBrains Mono', 'monospace']
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%': { opacity: '0.4', transform: 'scale(1)' },
+                            '100%': { opacity: '0.8', transform: 'scale(1.08)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts & Pretendard CDN -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Pretendard', 'Inter', sans-serif;
+            background-color: #08080c;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            word-break: keep-all;
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(18, 18, 26, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-hover:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08080c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232334;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+
+        /* Ambient Glow Backgrounds */
+        .glow-sphere-1 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(50px);
+        }
+
+        .glow-sphere-2 {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #a855f7 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen text-slate-200 antialiased selection:bg-purple-500 selection:text-white">
+
+    <!-- Toast 알림 알림창 -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-out flex items-center gap-3 px-5 py-3.5 bg-slate-900 border border-purple-500/40 rounded-xl shadow-2xl backdrop-blur-lg">
+        <i id="toast-icon" data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toast-msg" class="text-sm font-medium text-slate-100">알림 메시지</span>
+    </div>
+
+    <!-- 배경 은은한 조명 효과 -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="glow-sphere-1 top-[-100px] left-[-100px] animate-pulse-glow"></div>
+        <div class="glow-sphere-2 top-[30%] right-[-150px] animate-pulse-glow" style="animation-delay: 2s;"></div>
+        <div class="glow-sphere-1 bottom-[10%] left-[20%] animate-pulse-glow" style="animation-delay: 4s;"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f1f2e0a_1px,transparent_1px),linear-gradient(to_bottom,#1f1f2e0a_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    </div>
+
+    <!-- 상단 네비게이션 헤더 -->
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 transition-all duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- 브랜딩 로고 -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-cyan-500 flex items-center justify-center font-bold text-white text-lg shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-transform">
+                    HW
+                </div>
+                <div>
+                    <span class="font-extrabold tracking-tight text-white text-lg block leading-tight">이현우</span>
+                    <span class="text-xs font-mono text-purple-400 tracking-wider">CREATIVE TECHNOLOGIST</span>
+                </div>
+            </a>
+
+            <!-- 데스크톱 메뉴 -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#hero" class="text-slate-300 hover:text-purple-400 transition-colors">소개</a>
+                <a href="#projects" class="text-slate-300 hover:text-purple-400 transition-colors">작업 포트폴리오</a>
+                <a href="#prompt-builder" class="text-slate-300 hover:text-purple-400 transition-colors flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i> 리프롬프트 생성기
+                </a>
+                <a href="#about" class="text-slate-300 hover:text-purple-400 transition-colors">스킬 & 역량</a>
+                <a href="#contact" class="text-slate-300 hover:text-purple-400 transition-colors">문의하기</a>
+            </nav>
+
+            <!-- 우측 액션 버튼 & 모바일 토글 -->
+            <div class="flex items-center gap-3">
+                <a href="#prompt-builder" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-purple-600/20 border border-purple-500/40 text-purple-300 hover:bg-purple-600 hover:text-white transition-all shadow-lg shadow-purple-900/30">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i>
+                    AI 프롬프트 도구
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-400 hover:text-white rounded-lg glass-panel">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 내비게이션 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-slate-800 px-6 py-6 space-y-4">
+            <a href="#hero" class="mobile-link block text-lg font-medium text-slate-200">소개</a>
+            <a href="#projects" class="mobile-link block text-lg font-medium text-slate-200">작업 포트폴리오</a>
+            <a href="#prompt-builder" class="mobile-link block text-lg font-medium text-purple-400 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5"></i> 리프롬프트 생성기
+            </a>
+            <a href="#about" class="mobile-link block text-lg font-medium text-slate-200">스킬 & 역량</a>
+            <a href="#contact" class="mobile-link block text-lg font-medium text-slate-200">문의하기</a>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-28 pb-20">
+
+        <!-- ================= 히어로 섹션 ================= -->
+        <section id="hero" class="pt-16 sm:pt-24 lg:pt-32 min-h-[85vh] flex flex-col justify-center items-start relative">
+            
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-purple-500/30 text-purple-300 text-xs font-mono mb-8 animate-float">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 -ml-4"></span>
+                3D 아트워크, 모션 그래픽 및 UI/UX 프로젝트 협업 가능
+            </div>
+
+            <div class="space-y-6 max-w-4xl">
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.2] text-white">
+                    몰입형 <span class="text-gradient">3D 비주얼</span>과 디지털 인터랙션을 설계합니다
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-400 font-light leading-relaxed max-w-2xl">
+                    <strong class="text-slate-200 font-semibold">3D 캐릭터/환경 디자인</strong>, <strong class="text-slate-200 font-semibold">시네마틱 모션</strong>, 그리고 <strong class="text-slate-200 font-semibold">사용자 중심 UI/UX</strong>를 결합하여 감각적이고 압도적인 비주얼 경험을 만들어냅니다.
+                </p>
+            </div>
+
+            <!-- CTA 버튼 -->
+            <div class="mt-10 flex flex-wrap gap-4 items-center">
+                <a href="#projects" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-xl shadow-purple-600/25 flex items-center gap-2 group transition-all">
+                    대표 프로젝트 감상
+                    <i data-lucide="arrow-down-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
+                </a>
+                <a href="#prompt-builder" class="px-7 py-3.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-purple-500/50 font-semibold text-sm flex items-center gap-2 transition-all">
+                    <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i>
+                    리프롬프트 도구 활용하기
+                </a>
+            </div>
+
+            <!-- 핵심 주요 통계 -->
+            <div class="mt-16 pt-10 border-t border-slate-800/80 w-full grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div>
+                    <div class="text-3xl font-extrabold text-white font-mono">5+ 년</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">디자인 & 3D 실무 및 연구</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-extrabold text-purple-400 font-mono">30+ 개</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">완성된 크리에이티브 프로젝트</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-extrabold text-cyan-400 font-mono">UNREAL 5</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">리얼타임 그래픽 파이프라인</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-extrabold text-emerald-400 font-mono">Figma / Blender</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">주력 제작 툴 스택</div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= 프로젝트 포트폴리오 섹션 ================= -->
+        <section id="projects" class="space-y-10 pt-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <div class="flex items-center gap-2 text-purple-400 font-mono text-xs font-semibold tracking-widest uppercase mb-2">
+                        <i data-lucide="layers" class="w-4 h-4"></i> Selected Works
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">대표 프로젝트 아카이브</h2>
+                </div>
+
+                <!-- 카테고리 필터 탭 -->
+                <div class="flex flex-wrap gap-2 p-1.5 glass-panel rounded-2xl border border-slate-800">
+                    <button class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-purple-600 text-white" data-filter="all">
+                        전체 (All)
+                    </button>
+                    <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all" data-filter="3d">
+                        3D & 비주얼
+                    </button>
+                    <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all" data-filter="uiux">
+                        UI/UX 디자인
+                    </button>
+                    <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all" data-filter="motion">
+                        영상 & 모션
+                    </button>
+                </div>
+            </div>
+
+            <!-- 프로젝트 카드 그리드 -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 자바스크립트로 동적 생성됨 -->
+            </div>
+        </section>
+
+
+        <!-- ================= 리프롬프트 생성기 섹션 ================= -->
+        <section id="prompt-builder" class="pt-10 scroll-mt-24">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-purple-500/30 relative overflow-hidden shadow-2xl">
+                <div class="absolute -right-20 -top-20 w-80 h-80 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-3xl mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 font-mono text-xs font-semibold mb-3">
+                        <i data-lucide="terminal" class="w-3.5 h-3.5"></i> RE-PROMPT GENERATOR & BUILDER
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">맞춤형 포트폴리오 리프롬프트 생성기</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2">
+                        원하는 수신 목적, 비주얼 분위기, 주력 분야를 선택하세요. AI 도구(ChatGPT, Claude, Gemini 등)에 바로 적용할 수 있는 완성형 웹포트폴리오 프롬프트가 실시간으로 커스텀 빌드됩니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- 프롬프트 설정 컨트롤 폼 -->
+                    <div class="lg:col-span-5 space-y-5">
+                        
+                        <!-- 분야/역할 -->
+                        <div>
+                            <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">1. 주력 역할 및 전문 분야</label>
+                            <select id="prompt-role" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-purple-500 transition-colors">
+                                <option value="3D 캐릭터 및 시네마틱 모션 디자이너">3D 캐릭터 및 시네마틱 모션 디자이너</option>
+                                <option value="UI/UX 디자이너 & 프론트엔드 개발자">UI/UX 디자이너 & 프론트엔드 개발자</option>
+                                <option value="크리에이티브 테크놀로지스트 (통합)">크리에이티브 테크놀로지스트 (통합)</option>
+                                <option value="게임 어셋 & 콘셉트 아티스트">게임 어셋 & 콘셉트 아티스트</option>
+                            </select>
+                        </div>
+
+                        <!-- 타깃/목적 -->
+                        <div>
+                            <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">2. 주요 대상 및 제출 목적</label>
+                            <select id="prompt-audience" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-purple-500 transition-colors">
+                                <option value="기업 채용 담당자 및 아트디렉터 (취업 지원)">기업 채용 담당자 및 아트디렉터 (취업 지원)</option>
+                                <option value="대학원 및 대학 입사정관/교수진 (입시 지원)">대학원 및 대학 입사정관/교수진 (입시 지원)</option>
+                                <option value="외주 프로젝트 클라이언트 및 에이전시">외주 프로젝트 클라이언트 및 에이전시</option>
+                                <option value="개인 작업 아카이빙 및 오픈소스 공개">개인 작업 아카이빙 및 오픈소스 공개</option>
+                            </select>
+                        </div>
+
+                        <!-- 시각적 톤앤매너 -->
+                        <div>
+                            <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">3. 비주얼 톤앤매너</label>
+                            <select id="prompt-tone" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-purple-500 transition-colors">
+                                <option value="다크 시네마틱 & 네온 글래스모피즘">다크 시네마틱 & 네온 글래스모피즘</option>
+                                <option value="미니멀리스트 스위스 에디토리얼 (클린/라이트)">미니멀리스트 스위스 에디토리얼 (클린/라이트)</option>
+                                <option value="미래지향적 사이버펑크 & 하이콘트라스트">미래지향적 사이버펑크 & 하이콘트라스트</option>
+                                <option value="인터랙티브 모션 중심의 인터랙티브 갤러리">인터랙티브 모션 중심의 인터랙티브 갤러리</option>
+                            </select>
+                        </div>
+
+                        <!-- 출력 형식 -->
+                        <div>
+                            <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">4. AI 최종 출력 결과물 형태</label>
+                            <select id="prompt-output" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-purple-500 transition-colors">
+                                <option value="단일 파일 HTML + Tailwind CSS 실행 가능 코드">단일 파일 HTML + Tailwind CSS 실행 가능 코드</option>
+                                <option value="상세 웹포트폴리오 기획안 및 스토리보드 문서">상세 웹포트폴리오 기획안 및 스토리보드 문서</option>
+                                <option value="React 컴포넌트 + Tailwind 구조 코드">React 컴포넌트 + Tailwind 구조 코드</option>
+                            </select>
+                        </div>
+
+                        <!-- 프로젝트 개수 -->
+                        <div>
+                            <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">5. 강조할 주요 프로젝트 수</label>
+                            <div class="flex items-center gap-4">
+                                <input id="prompt-project-count" type="range" min="3" max="8" value="4" class="w-full accent-purple-500 bg-slate-800">
+                                <span id="project-count-val" class="font-mono text-purple-400 font-bold">4개 프로젝트</span>
+                            </div>
+                        </div>
+
+                        <button id="btn-copy-prompt" class="w-full py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-600/30 transition-all">
+                            <i data-lucide="copy" class="w-4 h-4"></i> 생성된 프롬프트 클립보드 복사
+                        </button>
+                    </div>
+
+                    <!-- 실시간 프롬프트 콘솔 출력창 -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="flex items-center justify-between bg-slate-950 px-4 py-2.5 rounded-t-xl border border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                                <span class="text-xs font-mono text-slate-400 ml-2">korean_portfolio_prompt.md</span>
+                            </div>
+                            <span class="text-[10px] font-mono text-purple-400 uppercase tracking-widest bg-purple-950/60 px-2 py-0.5 rounded border border-purple-800/50">실시간 프롬프트</span>
+                        </div>
+                        <pre id="prompt-output-preview" class="flex-1 bg-slate-950/90 border-x border-b border-slate-800 p-5 rounded-b-xl font-mono text-xs text-purple-200/90 overflow-x-auto whitespace-pre-wrap leading-relaxed max-h-[440px] select-all">
+<!-- 프롬프트가 동적으로 업데이트됩니다 -->
+                        </pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= 소개 & 역량 섹션 ================= -->
+        <section id="about" class="pt-10 space-y-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- 좌측 프로필 카드 -->
+                <div class="lg:col-span-5 space-y-6 glass-panel rounded-3xl p-8 border border-slate-800">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-cyan-400 p-0.5 shadow-xl">
+                        <div class="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center">
+                            <i data-lucide="user" class="w-10 h-10 text-purple-400"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-white">이현우</h3>
+                        <p class="text-sm font-mono text-purple-400">Creative Technologist & Visual Designer</p>
+                    </div>
+
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        3D 아티스틱 디테일과 사용자 친화적인 웹/앱 인터페이스를 하나로 결합하는 비주얼 아키텍트입니다. 감각적인 스토리텔링, 리얼타임 라이팅 연출, 정교한 디자인 시스템 구축에 강점이 있습니다.
+                    </p>
+
+                    <div class="space-y-3 pt-4 border-t border-slate-800 text-sm">
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-purple-400"></i>
+                            <span>디자인조형학부 미디어아트 전공</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i>
+                            <span>서울특별시 & 글로벌 리모트 근무 가능</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <i data-lucide="languages" class="w-4 h-4 text-emerald-400"></i>
+                            <span>한국어 (모국어), 영어 (비즈니스 회화)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측 스킬 매트릭스 & 이력 -->
+                <div class="lg:col-span-7 space-y-8">
+                    
+                    <div>
+                        <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs font-semibold tracking-widest uppercase mb-2">
+                            <i data-lucide="cpu" class="w-4 h-4"></i> Technical Expertise
+                        </div>
+                        <h2 class="text-3xl font-extrabold text-white">핵심 제작 역량 및 파이프라인</h2>
+                    </div>
+
+                    <!-- 스킬 프로그래스 바 -->
+                    <div class="space-y-5 glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800">
+                        
+                        <div>
+                            <div class="flex justify-between text-xs font-mono font-medium mb-1.5">
+                                <span class="text-slate-200">3D 캐릭터 모델링 & 스컬프팅 (ZBrush, Blender)</span>
+                                <span class="text-purple-400">95%</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-purple-600 to-indigo-500 rounded-full" style="width: 95%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono font-medium mb-1.5">
+                                <span class="text-slate-200">Unreal Engine 5 리얼타임 라이팅 및 렌더링</span>
+                                <span class="text-cyan-400">90%</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="width: 90%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono font-medium mb-1.5">
+                                <span class="text-slate-200">UI/UX 디자인 시스템 구축 & 프로토타이핑 (Figma)</span>
+                                <span class="text-emerald-400">88%</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 88%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono font-medium mb-1.5">
+                                <span class="text-slate-200">모션 그래픽 & 키네틱 VFX (After Effects, Houdini)</span>
+                                <span class="text-amber-400">82%</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full" style="width: 82%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 연구 및 이수 과정 -->
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-4">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-5 h-5 text-purple-400"></i> 주요 세부 연구 & 과제 이력
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-slate-300">
+                            <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+                                🔹 인체 구조 기반 고급 3D 메쉬 스컬프팅
+                            </div>
+                            <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+                                🔹 차세대 리얼타임 셰이더 및 VFX 파이프라인
+                            </div>
+                            <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+                                🔹 사용자 중심 UI/UX 디자인 시스템 방법론
+                            </div>
+                            <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+                                🔹 인터랙티브 인터페이스 사운드 & 모션 설계
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= 문의하기 섹션 ================= -->
+        <section id="contact" class="pt-10 scroll-mt-24">
+            <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-slate-800 text-center max-w-4xl mx-auto relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/40 text-purple-300 text-xs font-mono font-semibold mb-6">
+                    <i data-lucide="mail" class="w-4 h-4"></i> CONTACT & INQUIRY
+                </div>
+                
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">새로운 프로젝트를 함께 시작하세요</h2>
+                <p class="text-slate-400 mt-4 max-w-xl mx-auto text-sm sm:text-base">
+                    외주 프로젝트, 3D 외주 제작, 정규직 채용 및 협업 문의는 언제든 환영합니다.
+                </p>
+
+                <!-- 문의 폼 -->
+                <form id="contact-form" class="mt-8 text-left space-y-4 max-w-xl mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1">성함 / 성명</label>
+                            <input type="text" required placeholder="홍길동" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1">이메일 주소</label>
+                            <input type="email" required placeholder="example@domain.com" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-purple-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-400 mb-1">문의 및 프로젝트 상세 내용</label>
+                        <textarea rows="4" required placeholder="프로젝트 일정, 범위, 작업 성격 등을 입력해주세요..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-purple-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 font-semibold text-white text-sm shadow-xl shadow-purple-900/30 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> 문의 메시지 전송
+                    </button>
+                </form>
+
+                <div class="mt-10 pt-6 border-t border-slate-800/80 flex justify-center gap-6 text-slate-400">
+                    <a href="#" class="hover:text-purple-400 transition-colors flex items-center gap-1.5 text-xs font-mono">
+                        <i data-lucide="github" class="w-4 h-4"></i> 깃허브
+                    </a>
+                    <a href="#" class="hover:text-purple-400 transition-colors flex items-center gap-1.5 text-xs font-mono">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i> 링크드인
+                    </a>
+                    <a href="#" class="hover:text-purple-400 transition-colors flex items-center gap-1.5 text-xs font-mono">
+                        <i data-lucide="instagram" class="w-4 h-4"></i> 아트스테이션
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="border-t border-slate-900 py-8 text-center text-xs text-slate-500 font-mono">
+        &copy; 2026 이현우. ALL RIGHTS RESERVED. BUILT WITH TAILWIND & RE-PROMPT GENERATOR.
+    </footer>
+
+
+    <!-- ================= 프로젝트 상세 보기 모달 ================= -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md transition-opacity">
+        <div class="glass-panel w-full max-w-4xl max-h-[90vh] rounded-3xl border border-slate-800 overflow-hidden flex flex-col shadow-2xl">
+            
+            <!-- 모달 헤더 -->
+            <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                    <span id="modal-category" class="text-xs font-mono text-purple-400 uppercase font-semibold">카테고리</span>
+                    <h3 id="modal-title" class="text-2xl font-extrabold text-white mt-0.5">프로젝트 제목</h3>
+                </div>
+                <button id="modal-close-btn" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- 모달 메인 내용 -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 text-slate-300">
+                
+                <!-- 그래픽 대표 영역 -->
+                <div id="modal-hero-graphic" class="w-full h-64 sm:h-80 rounded-2xl bg-gradient-to-tr from-purple-900/60 via-slate-900 to-cyan-900/60 flex flex-col items-center justify-center border border-slate-800 relative overflow-hidden">
+                    <!-- 자바스크립트로 동적 렌더링 -->
+                </div>
+
+                <!-- 핵심 정보 그리드 -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-mono">
+                    <div>
+                        <span class="text-slate-500 block">담당 역할</span>
+                        <span id="modal-role" class="text-slate-200 font-semibold">메인 디자이너</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">제작 기간</span>
+                        <span id="modal-duration" class="text-slate-200 font-semibold">4주</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">사용 기술</span>
+                        <span id="modal-tools" class="text-purple-300 font-semibold">Blender, ZBrush</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">프로젝트 성격</span>
+                        <span id="modal-client" class="text-slate-200 font-semibold">개인 컨셉아트</span>
+                    </div>
+                </div>
+
+                <!-- 스토리 및 기획 과정 -->
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i data-lucide="target" class="w-5 h-5 text-purple-400"></i> 기획 의도 및 프로젝트 배경
+                    </h4>
+                    <p id="modal-overview" class="text-sm text-slate-300 leading-relaxed">
+                        상세 기획 배경 설명...
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i data-lucide="git-branch" class="w-5 h-5 text-cyan-400"></i> 작업 파이프라인 및 구현 기법
+                    </h4>
+                    <p id="modal-workflow" class="text-sm text-slate-300 leading-relaxed">
+                        구현 기술 파이프라인...
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i data-lucide="award" class="w-5 h-5 text-emerald-400"></i> 배운 점 및 핵심 성과
+                    </h4>
+                    <ul id="modal-learnings" class="text-sm text-slate-300 space-y-2 list-disc list-inside">
+                        <!-- 항목들 동적 생성 -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 모달 푸터 -->
+            <div class="p-4 border-t border-slate-800 bg-slate-950 flex justify-end">
+                <button id="modal-bottom-close" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= 자바스크립트 로직 ================= -->
+    <script>
+        // 한국어 프로젝트 데이터
+        const projectsData = [
+            {
+                id: "p1",
+                title: "사이버 발키리 2099",
+                category: "3d",
+                categoryLabel: "3D & 비주얼",
+                summary: "SF 하드서페이스 기계 장갑과 유기체 실루엣이 결합된 AAA급 3D 리얼타임 캐릭터",
+                tags: ["ZBrush", "Unreal Engine 5", "Substance Painter"],
+                role: "3D 캐릭터 스컬프팅 & 라이팅 연출",
+                duration: "6주",
+                client: "개인 컨셉 아트워크 프로젝트",
+                overview: "복잡한 복합 장갑 구조와 리얼타임 볼류메트릭 조명 아래에서 정교한 재질감을 표현하는 것에 초점을 맞춘 3D 캐릭터입니다.",
+                workflow: "아이디어 스케치부터 시작하여 ZBrush에서 하드서페이스 하이폴리곤 스컬프팅을 수행했습니다. Substance Painter에서 4K PBR 맵을 제작하고, 언리얼 엔진 5 루멘(Lumen) 환경에서 실시간 리포징 및 라이팅 씬을 완성했습니다.",
+                learnings: [
+                    "ZBrush 비파괴 방식 하드서페이스 메쉬 추출 노하우 축적",
+                    "3만 폴리곤 제한 내에서 정교한 실루엣과 노멀 맵 디테일을 유지하는 최적화 프로세스 정립",
+                    "언리얼 엔진 5 피부 피부 서브서페이스 스캐터링(SSS) 셰이더 커스텀 구현"
+                ],
+                gradient: "from-purple-900/90 via-slate-900 to-indigo-900/90",
+                icon: "box"
+            },
+            {
+                id: "p2",
+                title: "NEO-FINANCE 모바일 금융 시스템",
+                category: "uiux",
+                categoryLabel: "UI/UX 디자인",
+                summary: "글래스모피즘과 직관적 그래픽 차트로 재구성한 차세대 자산 관리 앱 디자인",
+                tags: ["Figma", "디자인 시스템", "인터랙티브 프로토타이핑"],
+                role: "UI/UX 메인 디자이너",
+                duration: "4주",
+                client: "핀테크 스타트업 컨셉 디자인",
+                overview: "기존의 복잡한 금융 앱 인터페이스에서 벗어나 복잡한 금융 데이터를 직관적인 카드 뷰와 시각적 마이크로 인터랙션으로 풀어냈습니다.",
+                workflow: "사용자 심층 인터뷰 12회를 바탕으로 페르소나와 유저 저니 맵을 설계했습니다. Figma로 150개 이상의 반응형 토큰 디자인 시스템 컴포넌트를 구축했습니다.",
+                learnings: [
+                    "복잡한 자산 송금 절차를 2단계 인터랙션으로 단순화하여 가독성 40% 개선",
+                    "WCAG AAA 명암비 접근성 표준을 준수하는 다크모드 전용 컬러 팔레트 정립",
+                    "상태 변화가 한눈에 보이는 인터랙티브 가이크로 애니메이션 개발"
+                ],
+                gradient: "from-cyan-900/90 via-slate-900 to-blue-900/90",
+                icon: "layout"
+            },
+            {
+                id: "p3",
+                title: "크로노 쉬프트 시네마틱 오프닝",
+                category: "motion",
+                categoryLabel: "영상 & 모션",
+                summary: "파티클 시뮬레이션과 공간 사운드가 결합된 30초 분량의 SF 영화 타이틀 오프닝",
+                tags: ["After Effects", "Houdini", "Cinema 4D"],
+                role: "모션 디렉션 및 파티클 연출",
+                duration: "3주",
+                client: "미디어 아트 페스티벌 시그널 붕",
+                overview: "시간의 균열과 파편화를 모티브로 한 타자기 및 절차적 파티클 시뮬레이션 기반 시네마틱 오프닝 타이틀입니다.",
+                workflow: "후디니(Houdini)에서 200만 개 이상의 파티클 다이내믹스를 시뮬레이션한 후 Cinema 4D Redshift로 렌더링하고, After Effects에서 사운드 동기화 및 합성 작업을 마쳤습니다.",
+                learnings: [
+                    "후디니 파티클 필드 오프셋 조작 기법 체득",
+                    "사운드 비트에 완벽히 연동되는 오디오-비주얼 모션 키프레임 연출 노하우 확보"
+                ],
+                gradient: "from-purple-900/90 via-slate-900 to-pink-900/90",
+                icon: "film"
+            },
+            {
+                id: "p4",
+                title: "하이퍼봇 메카닉 스컬프처",
+                category: "3d",
+                categoryLabel: "3D & 비주얼",
+                summary: "노후화된 금속 텍스처 디테일이 강조된 모듈형 산업용 로봇 3D 모델링",
+                tags: ["Blender", "Substance 3D", "Cycles"],
+                role: "3D 메카닉 모델러",
+                duration: "5주",
+                client: "인디 게임 스튜디오 외주 기획",
+                overview: "실제 관절 구동과 피스톤 동작이 가능한 구조의 모듈형 산업 로봇 아트워크입니다.",
+                workflow: "Blender에서의 부울린(Boolean) 하드서페이스 기법과 Substance 3D Painter의 웨더링(손상 표현) 텍스처 맵을 결합하여 고해상도 렌더링 샷을 제작했습니다.",
+                learnings: [
+                    "금속 모서리 마모(Wear & Tear) 및 러스티 텍스처 맵 디테일 표현법 정립",
+                    "리깅(Rigging) 시 자연스럽게 구동되는 모듈형 관절 메 메카닉 설계 능력 확보"
+                ],
+                gradient: "from-amber-900/80 via-slate-900 to-orange-900/80",
+                icon: "cpu"
+            },
+            {
+                id: "p5",
+                title: "버추얼 뮤지엄 AR 관람 인터페이스",
+                category: "uiux",
+                categoryLabel: "UI/UX 디자인",
+                summary: "박물관 유물을 360도 공간에서 제스처로 탐색할 수 있는 증강현실(AR) UX",
+                tags: ["Spatial UX", "Figma", "Unity"],
+                role: "공간 UX 리서처",
+                duration: "8주",
+                client: "문화재 디지털 복원 프로젝트",
+                overview: "박물관 관람객들이 유물을 입체적으로 다루며 체험할 수 있는 공간 감각 기반 AR 제스처 UX입니다.",
+                workflow: "공간 거리 인지 테스트를 진행한 후 Figma로 3D HUD 오버레이를 디자인하고, Unity 환경에서 체감형 프로토타입을 제작했습니다.",
+                learnings: [
+                    "사용자 시각적 멀미 완화를 위한 공간 고정 가이드 프레임 개발",
+                    "손가락 핀치 제스처 기반 3D 조작 가이드라인 구축"
+                ],
+                gradient: "from-emerald-900/80 via-slate-900 to-teal-900/80",
+                icon: "glasses"
+            },
+            {
+                id: "p6",
+                title: "아우라 사운드 리액티브 모션",
+                category: "motion",
+                categoryLabel: "영상 & 모션",
+                summary: "음악 주파수에 실시간 반응하여 형상이 변화하는 GLSL 셰이더 비주얼라이저",
+                tags: ["TouchDesigner", "GLSL Shaders", "Tone.js"],
+                role: "크리에이티브 코더",
+                duration: "2주",
+                client: "미디어 아트 전시 인스톨레이션",
+                overview: "실시간 마이크/사운드 입력 음역대에 반응하여 실시간으로 3D 유기체 형태가 변형되는 미디어아트 셰이더입니다.",
+                workflow: "TouchDesigner에서 GLSL 노이즈 셰이더 알고리즘을 구현하여 실시간 60fps 인터랙티브 영상을 제작했습니다.",
+                learnings: [
+                    "4K 실시간 렌더링 환경에서의 GPU 메모리 최적화 실무 체득",
+                    "수학적 퍼린 노이즈(Perlin Noise)를 응용한 인터랙티브 그래픽 조작법 학습"
+                ],
+                gradient: "from-blue-900/80 via-slate-900 to-purple-900/80",
+                icon: "waves"
+            }
+        ];
+
+        // Toast 알림 함수
+        function showToast(message, type = "success") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            if(type === "success") {
+                toastIcon.setAttribute('data-lucide', 'check-circle');
+                toastIcon.className = "w-5 h-5 text-emerald-400";
+            } else {
+                toastIcon.setAttribute('data-lucide', 'alert-circle');
+                toastIcon.className = "w-5 h-5 text-purple-400";
+            }
+            lucide.createIcons();
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 프로젝트 그리드 렌더링
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? projectsData 
+                : projectsData.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const card = document.createElement('div');
+                card.className = "glass-panel glass-panel-hover rounded-3xl p-6 border border-slate-800 transition-all duration-300 flex flex-col justify-between group cursor-pointer hover:-translate-y-1.5";
+                card.onclick = () => openProjectModal(project.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="w-full h-48 rounded-2xl bg-gradient-to-tr ${project.gradient} border border-slate-800/80 mb-5 flex flex-col items-center justify-center p-4 relative overflow-hidden group-hover:border-purple-500/40 transition-colors">
+                            <i data-lucide="${project.icon}" class="w-12 h-12 text-slate-300 group-hover:scale-110 group-hover:text-purple-300 transition-all"></i>
+                            <span class="text-[10px] font-mono text-slate-400 uppercase tracking-widest mt-3 bg-slate-950/70 px-3 py-1 rounded-full border border-slate-800">
+                                클릭하여 상세 보기
+                            </span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono text-purple-400 font-semibold uppercase tracking-wider">${project.categoryLabel}</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-purple-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white group-hover:text-purple-200 transition-colors">${project.title}</h3>
+                        <p class="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">${project.summary}</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 mt-6 pt-4 border-t border-slate-800/60">
+                        ${project.tags.map(t => `<span class="text-[10px] font-mono bg-slate-900 border border-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">${t}</span>`).join('')}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // 모달 제어
+        function openProjectModal(projectId) {
+            const project = projectsData.find(p => p.id === projectId);
+            if(!project) return;
+
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-role').textContent = project.role;
+            document.getElementById('modal-duration').textContent = project.duration;
+            document.getElementById('modal-tools').textContent = project.tags.join(', ');
+            document.getElementById('modal-client').textContent = project.client;
+            document.getElementById('modal-overview').textContent = project.overview;
+            document.getElementById('modal-workflow').textContent = project.workflow;
+
+            const graphicContainer = document.getElementById('modal-hero-graphic');
+            graphicContainer.className = `w-full h-64 sm:h-80 rounded-2xl bg-gradient-to-tr ${project.gradient} flex flex-col items-center justify-center border border-slate-800 relative overflow-hidden`;
+            graphicContainer.innerHTML = `
+                <i data-lucide="${project.icon}" class="w-20 h-20 text-purple-300 mb-3 animate-pulse"></i>
+                <div class="text-xs font-mono text-slate-300 uppercase tracking-widest bg-slate-950/80 px-4 py-1.5 rounded-full border border-slate-800">
+                    고해상도 어셋 & 케이스 스터디 뷰
+                </div>
+            `;
+
+            const learningsList = document.getElementById('modal-learnings');
+            learningsList.innerHTML = project.learnings.map(item => `<li class="text-xs sm:text-sm">${item}</li>`).join('');
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // 한국어 실시간 리프롬프트 생성기 업데이트
+        function updateGeneratedPrompt() {
+            const role = document.getElementById('prompt-role').value;
+            const audience = document.getElementById('prompt-audience').value;
+            const tone = document.getElementById('prompt-tone').value;
+            const output = document.getElementById('prompt-output').value;
+            const projectCount = document.getElementById('prompt-project-count').value;
+
+            document.getElementById('project-count-val').textContent = `${projectCount}개 프로젝트`;
+
+            const generatedPromptText = `[AI 프롬프트 - 웹포트폴리오 생성 및 기획용]
+
+당신은 최고의 크리에이티브 웹 디자이너이자 ${role}입니다.
+아래의 명세와 조건에 맞춰 완성도 높은 웹포트폴리오 결과물을 제작해 주세요.
+
+1. **역할 및 주요 분야:** ${role}
+2. **주요 대상 및 목적:** ${audience}
+3. **비주얼 톤앤매너:** ${tone} (다크 글래스모피즘, 네온 글레이밍 조명 효과 및 정교한 명암비 활용)
+4. **결과물 출력 형태:** ${output}
+
+[상세 구성 요소 요구사항]
+- **히어로 섹션:** 강렬한 타이포그래피, 주요 핵심 역량 수치(경력, 보유 툴), 대표작으로 연결되는 액션 버튼 구성.
+- **프로젝트 아카이브:** 총 ${projectCount}개의 대표 작업물을 포함할 것. 
+  * 각 작업물은 카테고리 필터링이 가능해야 함.
+  * 카드 클릭 시 상세 모달을 띄워 [기획 의도, 작업 파이프라인, 배운 점 및 성과]가 명확히 전달되도록 작성.
+- **스킬 및 역량 영역:** 주요 툴 사용 숙련도(프로그래스 바) 및 세부 연구 과제 분야 정리.
+- **인터랙티브 기능:** 필터링 탭, 실시간 알림 토스트, 마우스 호버 모션, 완전 반응형 웹 레이아웃 적용.
+
+위의 조건에 가장 부합하는 고품질의 ${output}를 완성해 주세요.`;
+
+            document.getElementById('prompt-output-preview').textContent = generatedPromptText;
+        }
+
+        // 이벤트 리스너 설정
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+            lucide.createIcons();
+            updateGeneratedPrompt();
+
+            // 필터 버튼 이벤트
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-purple-600', 'text-white');
+                        b.classList.add('text-slate-400');
+                    });
+                    e.target.classList.add('active', 'bg-purple-600', 'text-white');
+                    e.target.classList.remove('text-slate-400');
+                    renderProjects(e.target.getAttribute('data-filter'));
+                });
+            });
+
+            // 프롬프트 입력 변경 감지
+            ['prompt-role', 'prompt-audience', 'prompt-tone', 'prompt-output', 'prompt-project-count'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateGeneratedPrompt);
+            });
+
+            // 프롬프트 클립보드 복사
+            document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+                const text = document.getElementById('prompt-output-preview').textContent;
+                
+                const dummy = document.createElement('textarea');
+                document.body.appendChild(dummy);
+                dummy.value = text;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+
+                showToast("프롬프트가 클립보드에 성공적으로 복사되었습니다!");
+            });
+
+            // 모달 닫기
+            document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+            document.getElementById('modal-bottom-close').addEventListener('click', closeModal);
+            document.getElementById('project-modal').addEventListener('click', (e) => {
+                if(e.target === document.getElementById('project-modal')) closeModal();
+            });
+
+            // 모바일 메뉴 토글
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 문의 폼 제출 이벤트
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast("메시지가 전송되었습니다! 빠른 시일 내에 답변드리겠습니다.", "success");
+                e.target.reset();
+            });
+        });
+    </script>
+</body>
+</html>
